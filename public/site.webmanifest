@@ -1,0 +1,16 @@
+{
+  "name": "DS AI Works",
+  "short_name": "DS AI Works",
+  "description": "Building Intelligent Digital Solutions for Modern Businesses",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "theme_color": "#2563eb",
+  "background_color": "#05070f",
+  "display": "standalone",
+  "start_url": "/"
+}
