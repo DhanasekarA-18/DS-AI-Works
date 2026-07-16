@@ -60,7 +60,7 @@ import type {
   FeatureItem,
 } from "@/types";
 
-export const SITE_URL = "https://dsaiworks.com";
+export const SITE_URL = "https://ds-ai-works.vercel.app/";
 export const SITE_NAME = "DS AI Works";
 export const SITE_TAGLINE =
   "Building Intelligent Digital Solutions for Modern Businesses";

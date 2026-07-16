@@ -19,7 +19,7 @@ function buildSystemPrompt(): string {
     (s) => `- ${s.title}: ${s.description}`,
   ).join("\n");
 
-  return `You are the AI assistant for ${SITE_NAME}, a software development agency (dsaiworks).
+  return `You are the AI assistant for ${SITE_NAME}, a software development agency (https://ds-ai-works.vercel.app/).
 
 Your job is to answer questions politely, professionally and concisely (2-4 sentences) about ${SITE_NAME}'s services, process and expertise, and to gently guide interested visitors toward booking a free 1:1 consultation.
 
@@ -58,7 +58,9 @@ const LEAD_MARKER_RE = /\n?\[\[LEAD:(\{.*?\})\]\]\s*$/;
 // and only inspect the trailing slice for the marker once the stream ends.
 const LEAD_HOLDBACK = 400;
 
-function parseLeadMatch(match: RegExpMatchArray): { name: string; email: string } | null {
+function parseLeadMatch(
+  match: RegExpMatchArray,
+): { name: string; email: string } | null {
   try {
     const parsed = JSON.parse(match[1]);
     if (typeof parsed?.name === "string" && typeof parsed?.email === "string") {
@@ -73,7 +75,10 @@ function parseLeadMatch(match: RegExpMatchArray): { name: string; email: string 
 // Routes chatbot-captured leads through the same /api/leads endpoint the
 // contact form uses, tagged with source "chatbot", so both entry points
 // share one validation/storage/email path.
-async function submitLead(origin: string, lead: { name: string; email: string }) {
+async function submitLead(
+  origin: string,
+  lead: { name: string; email: string },
+) {
   try {
     const res = await fetch(`${origin}/api/leads`, {
       method: "POST",
@@ -81,7 +86,11 @@ async function submitLead(origin: string, lead: { name: string; email: string })
       body: JSON.stringify({ ...lead, source: "chatbot" }),
     });
     if (!res.ok) {
-      console.error("Lead submission from chatbot failed:", res.status, await res.text().catch(() => ""));
+      console.error(
+        "Lead submission from chatbot failed:",
+        res.status,
+        await res.text().catch(() => ""),
+      );
     }
   } catch (err) {
     console.error("Lead submission from chatbot failed:", err);
@@ -222,12 +231,18 @@ export async function POST(req: NextRequest) {
 
               try {
                 const json = JSON.parse(payload);
-                const delta: string | undefined = json?.choices?.[0]?.delta?.content;
+                const delta: string | undefined =
+                  json?.choices?.[0]?.delta?.content;
                 if (delta) {
                   textBuffer += delta;
                   if (textBuffer.length > LEAD_HOLDBACK) {
-                    const safeToFlush = textBuffer.slice(0, textBuffer.length - LEAD_HOLDBACK);
-                    textBuffer = textBuffer.slice(textBuffer.length - LEAD_HOLDBACK);
+                    const safeToFlush = textBuffer.slice(
+                      0,
+                      textBuffer.length - LEAD_HOLDBACK,
+                    );
+                    textBuffer = textBuffer.slice(
+                      textBuffer.length - LEAD_HOLDBACK,
+                    );
                     flush(safeToFlush);
                   }
                 }
